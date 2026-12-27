@@ -255,19 +255,6 @@ window.QUESTION_BANKS = {
    "answer": 0,
    "page": null,
    "src": "P2"
-  },
-  {
-   "id": "L04-04",
-   "type": "mcq",
-   "text": "عندما يتحول السائل إلى غاز نقول إنه:",
-   "options": [
-    "تبخر",
-    "انصهر",
-    "تجمد"
-   ],
-   "answer": 0,
-   "page": null,
-   "src": "P2"
   }
  ]
 };
