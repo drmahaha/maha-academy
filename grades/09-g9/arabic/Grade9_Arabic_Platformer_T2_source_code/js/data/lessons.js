@@ -34,5 +34,12 @@ window.LESSONS = [
   "title": "النعت",
   "icon": "🧩",
   "theme": 0
+ },
+ {
+  "id": "L05",
+  "unit": "U1",
+  "title": "العدد والعطف والبدل",
+  "icon": "🔢",
+  "theme": 1
  }
 ];
