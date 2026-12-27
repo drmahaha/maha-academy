@@ -122,8 +122,8 @@ window.QUESTION_BANKS = {
    "type": "mcq",
    "text": "We don't have ___ fries.",
    "options": [
-    "much a",
-    "many a",
+    "much",
+    "many",
     "any"
    ],
    "answer": 2,
