@@ -1527,7 +1527,10 @@ document.addEventListener('DOMContentLoaded', renderGradeHub);
 document.addEventListener('DOMContentLoaded', () => {
   const namespace = 'maha-academy-mhm781';
   const key = 'homepage-visits';
-  fetch(`https://abacus.jasoncameron.dev/hit/${namespace}/${key}`)
+  let counted = false;
+  try { counted = !!sessionStorage.getItem('maha_v'); if(!counted) sessionStorage.setItem('maha_v','1'); } catch(e) {}
+  // first page of the session adds one; later pages in the same session only read the number
+  fetch(`https://abacus.jasoncameron.dev/${counted ? 'get' : 'hit'}/${namespace}/${key}`)
     .then(res => res.json())
     .then(data => {
       const el = document.getElementById('visitCounter');
