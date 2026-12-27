@@ -161,6 +161,31 @@
   .subject-tile:hover{transform:translateY(-5px);}
   .subject-tile-icon{font-size:58px;display:block;margin-bottom:10px;}
   .subject-tile-name{font-size:16px;font-weight:800;}
+  /* ---------- teachers tools (prompt generator) ---------- */
+  #teachers .pg{--p:#4B2A7B;--g:#C9A227;--l:#F3EEF9;--t:#2b2140}
+  #teachers .pg h2{color:var(--p);font-size:1.1rem;margin:22px 0 10px}
+  #teachers .pg .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+  #teachers .pg .types button{border:2px solid var(--l);background:var(--l);border-radius:14px;padding:12px 6px;font:inherit;cursor:pointer;color:var(--p);font-weight:bold}
+  #teachers .pg .types button span{display:block;font-size:1.6rem}
+  #teachers .pg .types button.on{border-color:var(--g);background:#fff;box-shadow:0 2px 8px rgba(75,42,123,.25)}
+  #teachers .pg label{display:block;font-weight:bold;margin:12px 0 4px;font-size:.95rem}
+  #teachers .pg input,#teachers .pg select,#teachers .pg textarea{width:100%;padding:10px;border:1.5px solid #cfc3e3;border-radius:10px;font:inherit;background:#fff}
+  #teachers .pg input:focus,#teachers .pg select:focus,#teachers .pg textarea:focus{outline:2px solid var(--g)}
+  #teachers .pg .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){#teachers .pg .row{grid-template-columns:1fr}}
+  #teachers .pg .go{margin-top:20px;width:100%;background:var(--p);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-size:1.05rem;font-weight:bold;cursor:pointer}
+  #teachers .pg .go:hover{background:#3b2063}
+  #teachers .pg #out{display:none;margin-top:24px}
+  #teachers .pg #out textarea{min-height:300px;background:var(--l);font-size:.95rem;line-height:1.8}
+  #teachers .pg .openrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  #teachers .pg .open{background:var(--p);color:#fff;border:0;border-radius:12px;padding:12px 6px;font:inherit;font-weight:bold;font-size:14px;cursor:pointer}
+  #teachers .pg .hint{font-size:13px;color:#6b5f80;margin-top:8px}
+  #teachers .pg .hint.big{font-size:16px;font-weight:bold;color:#1E7A4C;background:#EAF5EF;border:2px solid #1E7A4C;border-radius:12px;padding:12px}
+  #teachers .pg .copy{background:var(--g);color:#2b2140;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:bold;width:100%;margin-top:10px;cursor:pointer}
+  #teachers .pg .note{background:#fff8dc;border:1.5px solid var(--g);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:.92rem}
+  #teachers .pg .note b{color:var(--p)}
+  #teachers .pg .hide{display:none}
+  #teachers .pg{max-width:760px;margin:0 auto;background:#fff;border-radius:20px;padding:22px 20px 26px;box-shadow:0 10px 26px rgba(46,26,71,0.12);color:var(--t);text-align:right}
 </style>
 </head>
 <body>
@@ -177,7 +202,7 @@
       <li><a href="#home">الرئيسية</a></li>
       <li><a href="#characters">الشخصيات</a></li>
       <li><a href="#grades">الألعاب</a></li>
-      <li><a href="prompt-generator.html">أدوات المعلمة</a></li>
+      <li><a href="#teachers">أدوات المعلمة</a></li>
       <li><a href="#contact">تواصل معنا</a></li>
     </ul>
   </nav>
@@ -187,7 +212,7 @@
   <h1>أكاديمية مها</h1>
   <div class="slogan">اكتشف. فكّر. اصنع. استمر.</div>
   <div class="slogan-en">EXPLORE · THINK · MAKE · KEEP GOING</div>
-  <a class="cta" href="prompt-generator.html">أدوات المعلمة بالذكاء الاصطناعي</a>
+  <a class="cta" href="#teachers">أدوات المعلمة بالذكاء الاصطناعي</a>
 </section>
 
 <section id="characters">
@@ -231,6 +256,59 @@
   <div class="section-sub">اختر الصف، ثم المادة، لعرض الألعاب المتاحة</div>
   <div class="grades-breadcrumb" id="gradesBreadcrumb"></div>
   <div id="gradesView"></div>
+</section>
+
+<section id="teachers">
+  <div class="section-title">أدوات المعلمة بالذكاء الاصطناعي</div>
+  <div class="section-sub">اختاري نوع المادة، عبّئي البيانات، وانسخي البرومبت لأي أداة ذكاء اصطناعي</div>
+  <div class="pg">
+<h2>١. ماذا تريدين أن تصنعي؟</h2>
+<div class="types" id="types">
+<button data-t="game"><span>🎮</span>لعبة تعليمية</button>
+<button data-t="worksheet"><span>📝</span>ورقة عمل</button>
+<button data-t="group"><span>👥</span>نشاط جماعي</button>
+<button data-t="solo"><span>🧑‍🎓</span>نشاط فردي</button>
+<button data-t="slides"><span>📊</span>عرض تقديمي</button>
+<button data-t="quiz"><span>✅</span>اختبار قصير</button>
+<button data-t="lesson"><span>📚</span>تحضير درس</button>
+<button data-t="remedial"><span>🩹</span>خطة علاجية</button>
+<button data-t="text"><span>📖</span>أسئلة على نص</button>
+<button data-t="rubric"><span>📋</span>سلّم تقييم (Rubric)</button>
+</div>
+
+<h2>٢. بيانات الدرس</h2>
+<div class="row">
+<div><label>المادة</label><input id="subject" placeholder="مثال: العلوم"></div>
+<div><label>الصف</label>
+<select id="grade">
+<option>الصف الأول الابتدائي</option><option>الصف الثاني الابتدائي</option><option>الصف الثالث الابتدائي</option>
+<option>الصف الرابع الابتدائي</option><option>الصف الخامس الابتدائي</option><option>الصف السادس الابتدائي</option>
+<option>الصف الأول المتوسط</option><option>الصف الثاني المتوسط</option><option>الصف الثالث المتوسط</option>
+<option>الصف الأول الثانوي</option><option>الصف الثاني الثانوي</option><option>الصف الثالث الثانوي</option><option>الطفولة المبكرة (رياض الأطفال)</option>
+</select></div>
+</div>
+<label>موضوع الدرس</label><input id="topic" placeholder="مثال: دورة حياة النبات">
+<label>هدف الدرس (ماذا يُفترض أن تتعلم الطالبة؟)</label><input id="goal" placeholder="مثال: أن تذكر الطالبة مراحل نمو النبات بالترتيب">
+<div class="row">
+<div><label>مستوى الصعوبة</label>
+<select id="level"><option>سهل</option><option selected>متوسط</option><option>صعب</option><option>متدرج من السهل إلى الصعب</option></select></div>
+<div><label>اللغة</label>
+<select id="lang"><option>العربية</option><option>الإنجليزية</option></select></div>
+</div>
+
+<div id="extra"></div>
+
+<button class="go" id="go">إنشاء البرومبت</button>
+
+<div id="out">
+<h2>٣. البرومبت جاهز</h2>
+<textarea id="result" readonly></textarea>
+<button class="copy" id="copy">📋 نسخ البرومبت</button>
+<div class="openrow"><button class="open" id="openGpt">افتحي في ChatGPT</button><button class="open" id="openClaude">افتحي في Claude</button><button class="open" id="openGem">افتحي في Gemini</button></div>
+<div class="hint" id="openHint">يُنسخ البرومبت تلقائياً ثم تُفتح الأداة. إن لم يظهر البرومبت في خانة الكتابة، الصقيه بنفسك.</div>
+<div class="note"><b>قبل الاستخدام:</b> الصقي البرومبت في أداة الذكاء الاصطناعي، ثم راجعي المحتوى بنفسك: تأكدي من صحة المعلومات، ولا تكتبي أسماء الطالبات ولا بياناتهن، وعدّلي الناتج ليناسب صفك.</div>
+</div>
+  </div>
 </section>
 
 <section id="contact">
@@ -1666,6 +1744,217 @@ const WEB3FORMS_KEY = "145c4473-055f-44a1-82b6-48f8efa4b243";
     }catch(err){ status.textContent = "تعذّر الإرسال، حاول مرة أخرى بعد قليل."; status.classList.add("err"); }
     btn.disabled = false;
   });
+})();
+</script>
+<script>
+/* Teachers tools: prompt generator (kept in its own scope so it cannot clash with the rest of the page) */
+(function(){
+const EXTRA={
+game:`<div class="row"><div><label>نوع اللعبة</label><select id="x1"><option>أسئلة وأجوبة بنقاط</option><option>مطابقة (وصّلي الصحيح)</option><option>ترتيب خطوات</option><option>صح أو خطأ سريع</option><option>إكمال الكلمة أو الجملة</option><option>بحث عن الكنز بالأسئلة</option><option>اختاري مغامرتك (قصة بقرارات)</option></select></div>
+<div><label>عدد الأسئلة أو الجولات</label><input id="x2" type="number" value="8" min="3" max="30"></div></div>
+<label>طريقة اللعب</label><select id="x3"><option>لعبة HTML (صفحة تعمل على الجوال والمتصفح)</option><option>لعبة PowerPoint (شرائح تفاعلية بأزرار وروابط)</option></select>`,
+worksheet:`<div class="row"><div><label>عدد التمارين</label><input id="x1" type="number" value="8" min="3" max="30"></div>
+<div><label>مدة الحل (دقائق)</label><input id="x2" type="number" value="15" min="5" max="60"></div></div>
+<label>أنواع التمارين (اختاري ما يناسبك)</label>
+<div id="x3" style="display:grid;gap:4px"><label style="font-weight:normal;margin:0"><input type="checkbox" style="width:auto" checked> اختيار من متعدد</label><label style="font-weight:normal;margin:0"><input type="checkbox" style="width:auto" checked> صح أو خطأ</label><label style="font-weight:normal;margin:0"><input type="checkbox" style="width:auto" checked> إكمال الفراغ</label><label style="font-weight:normal;margin:0"><input type="checkbox" style="width:auto"> توصيل</label><label style="font-weight:normal;margin:0"><input type="checkbox" style="width:auto"> سؤال مقالي قصير</label><label style="font-weight:normal;margin:0"><input type="checkbox" style="width:auto"> تلوين أو رسم</label></div>`,
+group:`<div class="row"><div><label>أسلوب النشاط</label><select id="x1"><option>نقاش جماعي</option><option>لعب أدوار</option><option>محطات تعلّم (تتنقل المجموعات)</option><option>مسابقة بين المجموعات</option><option>مهمة عملية بالمواد</option><option>مشروع مصغّر</option></select></div>
+<div><label>عدد الطالبات في المجموعة</label><input id="x2" type="number" value="4" min="2" max="8"></div></div>
+<label>مدة النشاط (دقائق)</label><input id="x3" type="number" value="20" min="5" max="60">`,
+solo:`<div class="row"><div><label>أسلوب النشاط</label><select id="x1"><option>رسم أو تلوين</option><option>كتابة قصيرة</option><option>بطاقة ملخص</option><option>تجربة أو ملاحظة</option><option>تفكير ثم تسجيل (خريطة ذهنية)</option><option>تحدي أسئلة فردي</option></select></div>
+<div><label>مدة النشاط (دقائق)</label><input id="x2" type="number" value="10" min="5" max="45"></div></div>`,
+slides:`<div class="row"><div><label>عدد الشرائح</label><input id="x1" type="number" value="8" min="3" max="20"></div>
+<div><label>مدة العرض (دقائق)</label><input id="x2" type="number" value="15" min="5" max="45"></div></div>
+<label>أسلوب العرض</label><select id="x3"><option>بسيط وقليل الكلام مع صور</option><option>قصة مشوّقة</option><option>تفاعلي بأسئلة بين الشرائح</option></select>`,
+lesson:`<div class="row"><div><label>مدة الحصة (دقائق)</label><input id="x1" type="number" value="45" min="15" max="120"></div>
+<div><label>استراتيجية التدريس</label><select id="x2"><option>تعلم تعاوني</option><option>تعلم باللعب</option><option>التعلم بالاستكشاف</option><option>حل المشكلات</option><option>الحوار والمناقشة</option><option>التعلم القائم على المشاريع</option><option>الصف المقلوب</option><option>اترك الاختيار للذكاء الاصطناعي</option></select></div></div>
+<label>ما يتوفر في الفصل</label><select id="x3"><option>سبورة وأدوات بسيطة فقط</option><option>سبورة وشاشة عرض</option><option>شاشة عرض وأجهزة أو جوالات للطالبات</option></select>`,
+remedial:`<label>صفي المهارة التي لم تتقنها الطالبات</label><textarea id="x1" rows="3" placeholder="مثال: صعوبة في قراءة الكلمات المنتهية بتاء مربوطة. صفي المهارة فقط، ولا تكتبي أسماء الطالبات ولا درجاتهن."></textarea>
+<div class="row"><div><label>الفئة المستهدفة</label><select id="x2"><option>طالبة واحدة (فردي)</option><option>مجموعة صغيرة (٣ إلى ٦)</option><option>عدة مجموعات في الصف</option></select></div>
+<div><label>مدة الخطة (أسابيع)</label><input id="x3" type="number" value="3" min="1" max="12"></div></div>
+<label>عدد الحصص العلاجية في الأسبوع</label><input id="x4" type="number" value="2" min="1" max="5">`,
+text:`<label>الصقي النص هنا</label><textarea id="x1" rows="8" placeholder="الصقي هنا النص الذي تريدين أسئلة عنه (قصة، فقرة من الكتاب، مقال قصير...)"></textarea>
+<label>توزيع الأسئلة حسب الصعوبة</label>
+<div class="row" style="grid-template-columns:1fr 1fr 1fr">
+<div><label style="font-weight:normal">🟢 سهل</label><input id="t1" type="number" value="3" min="0" max="15"></div>
+<div><label style="font-weight:normal">🟡 متوسط</label><input id="t2" type="number" value="3" min="0" max="15"></div>
+<div><label style="font-weight:normal">🔴 صعب</label><input id="t3" type="number" value="2" min="0" max="15"></div></div>
+<p id="ttotal" style="margin:6px 0 0;color:#4B2A7B;font-weight:bold"></p>
+<label>نوع الأسئلة</label><select id="x2"><option>خليط من الأنواع</option><option>اختيار من متعدد</option><option>صح أو خطأ</option><option>أسئلة مفتوحة قصيرة</option></select>`,
+rubric:`<label>ما الذي سيتم تقييمه؟</label><select id="x1"><option>مشروع</option><option>عرض شفهي</option><option>كتابة (فقرة أو موضوع)</option><option>عمل جماعي</option><option>مشاركة صفية</option><option>تجربة عملية</option><option>رسم أو مجسّم</option><option>لعبة أو نشاط صممته الطالبات</option></select>
+<div class="row"><div><label>عدد المعايير</label><input id="x2" type="number" value="4" min="2" max="8"></div>
+<div><label>عدد درجات الإتقان (أعمدة الجدول)</label><select id="x3"><option value="3">٣ مستويات</option><option value="4" selected>٤ مستويات</option><option value="5">٥ مستويات</option></select></div></div>
+<label>الدرجة الكلية</label><input id="x4" type="number" value="20" min="4" max="100">`,
+quiz:`<label>توزيع الأسئلة حسب مستوى التفكير</label>
+<div class="row" style="grid-template-columns:1fr 1fr 1fr">
+<div><label style="font-weight:normal">🧠 حفظ وتذكّر</label><input id="q1" type="number" value="3" min="0" max="15"></div>
+<div><label style="font-weight:normal">💡 فهم</label><input id="q2" type="number" value="2" min="0" max="15"></div>
+<div><label style="font-weight:normal">🔍 تحليل</label><input id="q3" type="number" value="1" min="0" max="15"></div></div>
+<p id="qtotal" style="margin:6px 0 0;color:#4B2A7B;font-weight:bold"></p>
+<label>نوع الأسئلة</label><select id="x2"><option>اختيار من متعدد</option><option>صح أو خطأ</option><option>خليط من الأنواع</option></select>`
+};
+let cur='game';
+const $=id=>document.getElementById(id);
+function tsum(){const t=['t1','t2','t3'].reduce((s,i)=>s+(+v(i)||0),0);$('ttotal').textContent='المجموع: '+t+' أسئلة';}
+function qsum(){const t=['q1','q2','q3'].reduce((s,i)=>s+(+v(i)||0),0);$('qtotal').textContent='المجموع: '+t+' أسئلة';}
+function pick(t){cur=t;document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('extra').innerHTML=EXTRA[t];$('out').style.display='none';if(t==='text'){['t1','t2','t3'].forEach(i=>$(i).oninput=tsum);tsum();}if(t==='quiz'){['q1','q2','q3'].forEach(i=>$(i).oninput=qsum);qsum();}}
+document.querySelectorAll('#types button').forEach(b=>b.onclick=()=>pick(b.dataset.t));
+pick('game');
+
+function v(id){return $(id)?$(id).value.trim():''}
+function build(){
+  const s=v('subject')||'[المادة]', g=$('grade').value, tp=v('topic')||'[موضوع الدرس]', goal=v('goal')||'[هدف الدرس]', lv=$('level').value, lang=$('lang').value;
+  const isText=cur==='text'||cur==='remedial';
+  const ctx='السياق: '+[ (v('subject')||isText?null:'مادة '+s), g, (v('subject')?'مادة '+s:null), (v('topic')?'موضوع الدرس: '+tp:null), (v('goal')?'هدف الدرس: '+goal:null), (isText?null:'مستوى الصعوبة: '+lv), 'لغة المحتوى: '+lang ].filter(Boolean).join('. ')+'.';
+  const rules=`الشروط:
+- استخدمي لغة بسيطة تناسب عمر الطالبات في ${g}.
+- لا تضعي أسماء حقيقية لطالبات ولا بيانات شخصية.
+- التزمي بالمعلومات الصحيحة، وإذا لم تكوني متأكدة من معلومة فاذكري ذلك بدل تخمينها.
+- ناسبي الثقافة والقيم في المملكة العربية السعودية.`;
+  let role, task, fmt;
+  if(cur==='game'){
+    const n=v('x2'), ty=$('x1').value, how=$('x3').value;
+    role='أنتِ مصممة ألعاب تعليمية خبيرة بالتعلم الممتع للأطفال.';
+    task=`صمّمي لعبة تعليمية من نوع «${ty}» بصيغة: ${how}. عدد الأسئلة أو الجولات: ${n}.`;
+    fmt=`شكل الإخراج:
+1. اسم اللعبة وفكرتها في جملتين.
+2. القواعد خطوة بخطوة.
+3. محتوى اللعبة كاملاً (الأسئلة أو الجولات مع الإجابات الصحيحة).
+4. نظام النقاط والمكافآت.
+5. تغذية راجعة قصيرة ومشجعة للإجابة الصحيحة والخاطئة.
+${how.startsWith('لعبة HTML')?'6. الكود كاملاً في ملف HTML واحد يعمل على الجوال، بتصميم ملوّن واتجاه من اليمين لليسار.':'6. شرح بناء اللعبة في PowerPoint شريحة بشريحة: نص كل شريحة، وأي زر أو رابط ينقل إلى أي شريحة، وكيف تضبطين الانتقال بين الشرائح.'}`;
+  }else if(cur==='worksheet'){
+    const types=[...document.querySelectorAll('#x3 label')].filter(l=>l.querySelector('input').checked).map(l=>l.textContent.trim()).join('، ')||'متنوعة';
+    role='أنتِ معلمة خبيرة في تصميم أوراق العمل.';
+    task=`أنشئي ورقة عمل تحتوي على ${v('x1')} تمارين من الأنواع التالية: ${types}. مدة الحل المتوقعة ${v('x2')} دقائق.`;
+    fmt=`شكل الإخراج:
+1. عنوان الورقة وسطر لاسم الطالبة والتاريخ.
+2. تعليمات واضحة وقصيرة.
+3. التمارين مرتبة من السهل إلى الصعب، مع ترقيم ودرجة لكل تمرين.
+4. نموذج الإجابة في قسم منفصل للمعلمة.
+5. اقتراح نشاط إضافي لمن تنهي مبكراً.`;
+  }else if(cur==='group'){
+    role='أنتِ مصممة أنشطة صفية تعاونية خبيرة.';
+    task=`صمّمي نشاطاً جماعياً بأسلوب «${v('x1')}» لمجموعات من ${v('x2')} طالبات، ومدته ${v('x3')} دقيقة.`;
+    fmt=`شكل الإخراج:
+1. اسم النشاط وهدفه.
+2. المواد المطلوبة (بسيطة ومتوفرة في الفصل).
+3. تقسيم الوقت بالدقائق.
+4. خطوات التنفيذ للمعلمة خطوة بخطوة.
+5. دور كل طالبة داخل المجموعة.
+6. عبارات جاهزة تقولها المعلمة للطالبات عند شرح النشاط.
+7. سؤال ختامي للتأكد من الفهم.
+8. نسخة أسهل ونسخة أصعب من النشاط.`;
+  }else if(cur==='solo'){
+    role='أنتِ مصممة أنشطة صفية خبيرة بالتعلم الفردي.';
+    task=`صمّمي نشاطاً فردياً بأسلوب «${v('x1')}» ومدته ${v('x2')} دقائق.`;
+    fmt=`شكل الإخراج:
+1. اسم النشاط وهدفه.
+2. المواد المطلوبة.
+3. خطوات التنفيذ للطالبة بلغة بسيطة (يمكن عرضها على السبورة).
+4. ما تقوله المعلمة في البداية.
+5. معيار بسيط تعرف به الطالبة أنها أنجزت النشاط جيداً.
+6. سؤال ختامي للتأكد من الفهم.
+7. نسخة أسهل ونسخة أصعب.`;
+  }else if(cur==='slides'){
+    role='أنتِ مصممة عروض تقديمية تعليمية خبيرة.';
+    task=`أعدّي محتوى عرض تقديمي من ${v('x1')} شرائح، مدته ${v('x2')} دقيقة، بأسلوب: ${$('x3').value}.`;
+    fmt=`شكل الإخراج: لكل شريحة اكتبي:
+- عنوان الشريحة.
+- نقاط قصيرة جداً (لا تزيد على ٣ نقاط).
+- وصف الصورة أو الرسم المقترح.
+- ما تقوله المعلمة أثناء عرض الشريحة.
+وفي النهاية: سؤال تفاعلي لكل شريحتين تقريباً، وشريحة ختامية للمراجعة.`;
+  }else if(cur==='lesson'){
+    role='أنتِ معلمة خبيرة ومشرفة تربوية في تحضير الدروس.';
+    task=`أعدّي تحضيراً كاملاً لدرس مدته ${v('x1')} دقيقة، باستراتيجية: ${$('x2').value}. الإمكانات المتوفرة في الفصل: ${$('x3').value}.`;
+    fmt=`شكل الإخراج (جدول أو أقسام واضحة):
+1. الأهداف التعليمية بصيغة سلوكية قابلة للقياس (تذكر، تشرح، تقارن...) مع ذكر مستوى كل هدف.
+2. التهيئة الحافزة (٣ إلى ٥ دقائق) بفكرة جذابة تربط الدرس بحياة الطالبات.
+3. سير الحصة بالدقائق: ماذا تفعل المعلمة وماذا تفعل الطالبات في كل خطوة.
+4. نشاط تفاعلي واحد على الأقل، ويفضل نشاط جماعي ونشاط فردي.
+5. أسئلة تقويم أثناء الدرس (٣ أسئلة) وتقويم ختامي قصير.
+6. مراعاة الفروق الفردية: دعم للطالبات المتعثرات وإثراء للمتميزات.
+7. الواجب المنزلي، وتصورات خاطئة متوقعة عند الطالبات وكيف تصححها المعلمة.
+8. المواد والوسائل التعليمية المطلوبة.`;
+  }else if(cur==='remedial'){
+    role='أنتِ معلمة خبيرة في العلاج التربوي وتشخيص صعوبات التعلم البسيطة.';
+    task=`أعدّي خطة علاجية لمهارة لم تتقنها الطالبات، وصفها: ${v('x1')||'[صفي المهارة هنا]'}. الفئة المستهدفة: ${$('x2').value}. مدة الخطة ${v('x3')} أسابيع، بواقع ${v('x4')} حصص علاجية في الأسبوع.`;
+    fmt=`شكل الإخراج:
+1. تحليل مختصر للأسباب المحتملة لهذا الضعف.
+2. أهداف علاجية قابلة للقياس.
+3. جدول أسبوعي: لكل حصة علاجية النشاط ومدته والأدوات المطلوبة.
+4. أنشطة وتمارين متدرجة من السهل إلى الأصعب، بأساليب متنوعة (لعب، حركة، رسم، قصة).
+5. اختبار قصير في نهاية الخطة لقياس التحسن.
+6. مؤشرات تدل المعلمة على أن الطالبة تحسنت، وما تفعله إن لم يظهر تحسن.`;
+  }else if(cur==='text'){
+    const a=+v('t1')||0,b=+v('t2')||0,c=+v('t3')||0, txt=v('x1')||'[الصقي النص هنا]';
+    role='أنتِ معلمة خبيرة في إعداد أسئلة الفهم القرائي.';
+    task=`اقرئي النص التالي بعناية، ثم ضعي ${a+b+c} أسئلة عليه، نوعها: ${$('x2').value}، موزعة على ثلاثة مستويات صعوبة:
+- ${a} أسئلة سهلة (الإجابة مكتوبة صراحة في النص).
+- ${b} أسئلة متوسطة (تحتاج فهم الفكرة أو ربط جملتين أو أكثر).
+- ${c} أسئلة صعبة (تحتاج استنتاجاً أو تعليلاً أو رأياً مبنياً على النص).
+اعتمدي على النص فقط ولا تضيفي معلومات من خارجه.
+
+النص (بين الخطين):
+-----
+${txt}
+-----`;
+    fmt=`شكل الإخراج:
+1. الأسئلة مرتبة من السهل إلى الصعب، وبجانب كل سؤال مستواه (سهل أو متوسط أو صعب).
+2. وإن كانت اختيار من متعدد فلكل سؤال أربعة خيارات وإجابة واحدة صحيحة.
+3. جدول الإجابات النموذجية في النهاية، مع الجملة أو الفقرة من النص التي تدل على كل إجابة.
+4. اقتراح سؤال إضافي واحد لكل مستوى.`;
+  }else if(cur==='rubric'){
+    const lv=+v('x3'), names={3:'متقن، متوسط، يحتاج تطوير',4:'متميز، جيد، مقبول، يحتاج دعم',5:'متميز، جيد جداً، جيد، مقبول، يحتاج دعم'}[lv];
+    role='أنتِ خبيرة في التقويم التربوي وتصميم سلالم التقدير (Rubrics).';
+    task=`أنشئي سلّم تقدير (Rubric) لتقييم: ${$('x1').value}. عدد المعايير: ${v('x2')}، ومستويات الأداء: ${lv} (${names})، والدرجة الكلية: ${v('x4')}.`;
+    fmt=`شكل الإخراج:
+1. جدول: الصفوف هي المعايير، والأعمدة هي مستويات الأداء.
+2. في كل خانة وصف واضح ومحدد لما تفعله الطالبة في ذلك المستوى (جمل قصيرة قابلة للملاحظة والقياس، وبدون كلمات غامضة مثل «جيد» دون توضيح).
+3. الدرجة المخصصة لكل مستوى في كل معيار، بحيث يكون المجموع ${v('x4')}.
+4. وزن كل معيار بما يناسب أهداف الدرس.
+5. نسخة مبسطة بلغة الطالبة (جمل قصيرة وأيقونات أو وجوه تعبيرية) تُعرض عليها قبل البدء لتعرف ما المطلوب منها.
+6. سطران للمعلمة عن كيفية استخدام السلّم وتحويل الدرجة إلى تقدير.`;
+  }else{
+    role='أنتِ معلمة خبيرة في إعداد الاختبارات القصيرة.';
+    const a=+v('q1')||0,b=+v('q2')||0,c=+v('q3')||0;
+    task=`أعدّي اختباراً قصيراً من ${a+b+c} أسئلة، نوعها: ${$('x2').value}، موزعة حسب مستويات التفكير (تصنيف بلوم) كما يلي:
+- ${a} أسئلة تقيس الحفظ والتذكّر (تذكّر معلومة أو مصطلح أو تعريف).
+- ${b} أسئلة تقيس الفهم (تفسير أو إعادة صياغة أو إعطاء مثال بكلماتها).
+- ${c} أسئلة تقيس التحليل (مقارنة أو تصنيف أو تعليل أو استنتاج السبب).
+ورتّبي الأسئلة من التذكّر ثم الفهم ثم التحليل.`;
+    fmt=`شكل الإخراج:
+1. الأسئلة مرقّمة، وبجانب كل سؤال اسم مستواه (تذكّر أو فهم أو تحليل)، وإن كانت اختيار من متعدد فلكل سؤال أربعة خيارات وإجابة واحدة صحيحة.
+2. جدول الإجابات الصحيحة في النهاية.
+3. تفسير قصير لكل إجابة صحيحة.
+4. تنبيه للمعلمة عن أكثر خطأ متوقع من الطالبات.`;
+  }
+  return `${role}\n\n${ctx}\n\nالمطلوب: ${task}\n\n${fmt}\n\n${rules}`;
+}
+$('go').onclick=()=>{$('result').value=build();$('out').style.display='block';$('out').scrollIntoView({behavior:'smooth'});};
+async function openIn(base){
+  const t=$('result').value;
+  try{await navigator.clipboard.writeText(t)}catch(e){$('result').select();document.execCommand('copy')}
+  const url=base+encodeURIComponent(t);
+  const long=url.length>7000;
+  $('openHint').className=long?'hint big':'hint';
+  $('openHint').textContent=long?'✓ تم نسخ البرومبت. في الأداة التي ستُفتح: اضغطي مطولاً على خانة الكتابة ثم اختاري «لصق».':'يُنسخ البرومبت تلقائياً ثم تُفتح الأداة. إن لم يظهر البرومبت في خانة الكتابة، الصقيه بنفسك.';
+  window.open(long?base.split('?')[0]:url,'_blank','noopener');
+}
+$('openGpt').onclick=()=>openIn('https://chatgpt.com/?q=');
+$('openClaude').onclick=()=>openIn('https://claude.ai/new?q=');
+$('openGem').onclick=async()=>{
+  const t=$('result').value;
+  try{await navigator.clipboard.writeText(t)}catch(e){$('result').select();document.execCommand('copy')}
+  $('openHint').className='hint big';
+  $('openHint').textContent='✓ تم نسخ البرومبت. في Gemini: اضغطي مطولاً على خانة الكتابة ثم اختاري «لصق».';
+  window.open('https://gemini.google.com/app','_blank','noopener');
+};
+$('copy').onclick=async()=>{
+  const t=$('result').value;
+  try{await navigator.clipboard.writeText(t)}catch(e){$('result').select();document.execCommand('copy')}
+  $('copy').textContent='✓ تم النسخ';setTimeout(()=>$('copy').textContent='📋 نسخ البرومبت',1800);
+};
 })();
 </script>
 </body>
