@@ -116,8 +116,8 @@ window.QUESTION_BANKS = {
    "options": [
     "travel",
     "travels",
-    "travelled",
-    "travelling"
+    "traveled",
+    "traveling"
    ],
    "answer": 0,
    "page": null,
@@ -170,10 +170,10 @@ window.QUESTION_BANKS = {
    "type": "mcq",
    "text": "“She used to walk for an hour.” In the negative:",
    "options": [
-    "She used not walking.",
-    "She isn’t used to walk.",
+    "She used not to walk for an hour.",
+    "She isn’t used to walk for an hour.",
     "She didn’t use to walk for an hour.",
-    "She don’t used to walk."
+    "She don’t used to walk for an hour."
    ],
    "answer": 2,
    "page": null,

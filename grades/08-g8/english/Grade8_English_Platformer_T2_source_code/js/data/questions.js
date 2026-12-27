@@ -150,7 +150,7 @@ window.QUESTION_BANKS = {
     "request",
     "offer",
     "promise",
-    "refusal"
+    "refuse"
    ],
    "answer": 0,
    "page": null,
