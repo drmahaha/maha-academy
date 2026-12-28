@@ -240,3 +240,5 @@ button, a { font-family: inherit; }
 .report p, .report-row { color: #2b1d5c; margin: 4px 0; }
 .report-focus { font-weight: 700; font-size: 1.1rem; }
 .report .btn { margin-top: 8px; margin-inline-end: 8px; }
+.q-passage { max-height: 26vh; overflow-y: auto; margin: 4px 0 8px; padding: 8px 12px; border-radius: 12px; background: #fff7df; border: 2px solid #f0d58a; color: #3a2a10; font-size: 1.02rem; font-weight: 700; line-height: 1.9; text-align: right; }
+.q-passage[hidden] { display: none; }

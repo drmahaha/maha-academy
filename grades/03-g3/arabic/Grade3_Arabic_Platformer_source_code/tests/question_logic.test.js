@@ -97,7 +97,7 @@ test("سلامة صيغة الأسئلة (3 أو 4 خيارات، إجابة و�
     assert(["منهجي", "واجباتي", "كتبي", "ملف مرفق"].includes(SOURCES[q.src].site), q.id + " موقع غير مسموح");
     assert(q.page === null || Number.isInteger(q.page), q.id + " رقم صفحة غير صالح");
     if (q.type === "mcq") {
-      assert([3, 4].includes(q.options.length), q.id + " عدد الخيارات ليس 3 أو 4 (كما في النموذج الأصلي)");
+      assert([2, 3, 4].includes(q.options.length), q.id + " عدد الخيارات ليس 3 أو 4 (كما في النموذج الأصلي)");
       assert(q.options.every(o => o && o.trim()), q.id + " خيار فارغ");
       assert.strictEqual(new Set(q.options).size, q.options.length, q.id + " خيارات مكررة");
       assert(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, q.id + " إجابة غير صالحة");

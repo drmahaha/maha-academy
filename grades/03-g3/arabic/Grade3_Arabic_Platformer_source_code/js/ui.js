@@ -223,6 +223,9 @@
     card.classList.toggle("is-ltr", ltr);
     $(".q-type", m).textContent = q.type === "tf" ? (ltr ? "True or False" : "صح أو خطأ") : (ltr ? "Choose the correct answer" : "اختيار من متعدد");
     $(".q-text", m).textContent = q.text;
+    var ps = $(".q-passage", m); // نص القراءة لأسئلة الفهم
+    if (!ps) { ps = document.createElement("div"); ps.className = "q-passage"; ps.setAttribute("tabindex", "0"); qt.parentNode.insertBefore(ps, qt); }
+    ps.textContent = q.passage || ""; ps.hidden = !q.passage; ps.scrollTop = 0;
     // بيانات المعلم فقط (إن وُجدت) — لا يُعرض المصدر ولا رقم الصفحة للطالب
     var tt = teacherText(); $(".q-foot", m).hidden = !tt; $(".q-teacher", m).textContent = tt;
     var fb = $(".q-feedback", m); fb.textContent = ""; fb.className = "q-feedback";
