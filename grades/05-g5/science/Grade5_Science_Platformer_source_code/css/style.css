@@ -233,3 +233,7 @@ button, a { font-family: inherit; }
   .q-options.tf .q-opt { min-height: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.report p, .report-row { color: #2b1d5c; margin: 4px 0; }
+.report-focus { font-weight: 700; font-size: 1.1rem; }
+.report .btn { margin-top: 8px; margin-inline-end: 8px; }

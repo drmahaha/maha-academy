@@ -34,6 +34,13 @@
       save();
       return L;
     },
+    recordAnswer: function (q, ok) {
+      var a = data.answers || (data.answers = {});
+      var s = a[q.id] || { r: 0, w: 0, streak: 0 };
+      if (ok) { s.r++; s.streak++; } else { s.w++; s.streak = 0; }
+      a[q.id] = s; save();
+    },
+    clearAnswers: function () { delete data.answers; save(); },
     reset: function () { data = blank(); save(); }
   };
 })();

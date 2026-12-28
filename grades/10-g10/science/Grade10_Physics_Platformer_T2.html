@@ -245,6 +245,10 @@ button, a { font-family: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
+
+.report p, .report-row { color: #2b1d5c; margin: 4px 0; }
+.report-focus { font-weight: 700; font-size: 1.1rem; }
+.report .btn { margin-top: 8px; margin-inline-end: 8px; }
 </style>
 </head>
 <body>
@@ -1098,6 +1102,13 @@ window.QUESTION_BANKS = {
       save();
       return L;
     },
+    recordAnswer: function (q, ok) {
+      var a = data.answers || (data.answers = {});
+      var s = a[q.id] || { r: 0, w: 0, streak: 0 };
+      if (ok) { s.r++; s.streak++; } else { s.w++; s.streak = 0; }
+      a[q.id] = s; save();
+    },
+    clearAnswers: function () { delete data.answers; save(); },
     reset: function () { data = blank(); save(); }
   };
 })();
@@ -1752,7 +1763,7 @@ window.QUESTION_BANKS = {
   Game.start = function (lessonIndex, charImg) {
     var lesson = window.LESSONS[lessonIndex];
     Game.lessonIndex = lessonIndex; Game.lesson = lesson; Game.charImg = charImg;
-    Game.L = window.LevelGen.generate(lessonIndex, window.LESSONS.length, CFG.levelSeed || 0);
+    Game.L = window.LevelGen.generate(Math.min(lessonIndex, window.LESSONS.length - 2), window.LESSONS.length - 1, CFG.levelSeed || 0);
     Game.tiles = window.Render.tilesFor(lesson.theme);
     var bank = (window.QUESTION_BANKS && window.QUESTION_BANKS[lesson.id]) || [];
     Game.session = new window.QuestionSession(bank, { lessonId: lesson.id, gapMin: CFG.retryGapMin, gapMax: CFG.retryGapMax });
@@ -2379,13 +2390,60 @@ window.QUESTION_BANKS = {
     $("#btn-confirm-char").disabled = !state.pickedChar;
   }
 
+  /* ---------- تقرير نقاط الضعف ---------- */
+  var MIN_Q = 5; // أقل عدد أسئلة مختلفة للحكم على الدرس (أو كل أسئلته إن كانت أقل)
+  LESSONS.push({ id: "REVIEW", unit: "REV", title: "مراجعة أخطائي", icon: "🔁", theme: 1 });
+  function answered() { return P.get().answers || {}; }
+  function allQuestions() {
+    var out = {};
+    LESSONS.forEach(function (l) { if (l.id !== "REVIEW") bankFor(l).forEach(function (q) { out[q.id] = { q: q, lesson: l }; }); });
+    return out;
+  }
+  // الأسئلة التي أُخطئ فيها ولم تُجب بعدها صحيحًا مرتين متتاليتين
+  function wrongIds(all) { var a = answered(); return Object.keys(a).filter(function (k) { return all[k] && a[k].w > 0 && a[k].streak < 2; }); }
+  function setReviewBank() {
+    var all = allQuestions(), ids = wrongIds(all);
+    for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
+    window.QUESTION_BANKS.REVIEW = ids.slice(0, 10).map(function (k) { return all[k].q; });
+    return window.QUESTION_BANKS.REVIEW.length;
+  }
+  function renderReport() {
+    var a = answered(), all = allQuestions(), st = {};
+    Object.keys(a).forEach(function (k) {
+      if (!all[k]) return;
+      var l = all[k].lesson, x = st[l.id] || (st[l.id] = { l: l, q: 0, r: 0, w: 0 });
+      x.q++; x.r += a[k].r; x.w += a[k].w;
+    });
+    var rows = Object.keys(st).map(function (id) { var x = st[id]; return { name: x.l.title, q: x.q, pct: Math.round(100 * x.r / (x.r + x.w)), ok: x.q >= Math.min(MIN_Q, bankFor(x.l).length) }; });
+    rows.sort(function (x, y) { return x.pct - y.pct; });
+    var weak = rows.filter(function (x) { return x.ok && x.pct < 75; }).slice(0, 3);
+    var box = document.createElement("section"); box.className = "world report";
+    function add(tag, text, cls) { var e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; box.appendChild(e); return e; }
+    add("h3", "📊 نقاط ضعفي");
+    if (weak.length) add("p", "🎯 ركّز على: " + weak.map(function (x) { return x.name; }).join("، "), "report-focus");
+    else if (rows.some(function (x) { return x.ok; })) add("p", "👏 ممتاز! ما فيه درس أقل من 75% في اللي جاوبت عليه.", "report-focus");
+    else add("p", "جاوب على أسئلة أكثر، وبعدها يظهر لك الدرس اللي تركّز عليه.", "report-focus");
+    rows.forEach(function (x) { add("div", x.name + " : " + x.pct + "% (" + arCount(x.q, "سؤال واحد", "سؤالان", "أسئلة", "سؤالًا") + ")", "report-row"); });
+    var n = wrongIds(all).length;
+    if (n) {
+      var b = add("button", "🔁 راجع أخطاءك (" + n + ")", "btn btn-gold"); b.type = "button";
+      b.addEventListener("click", function () { startLesson(LESSONS.length - 1); });
+    }
+    if (rows.length) {
+      var c = add("button", "مسح سجلي", "btn btn-ghost btn-sm"); c.type = "button";
+      c.addEventListener("click", function () { if (window.confirm("نمسح سجل الإجابات على هذا الجهاز؟")) { P.clearAnswers(); renderLessons(); } });
+    }
+    return box;
+  }
+
   /* ---------- قائمة الدروس ---------- */
   function renderLessons() {
     var d = P.get(), ch = charById(d.character);
     var chip = $("#lessons-char");
     if (ch) { $("img", chip).src = ch.src; $("span", chip).textContent = ch.ar; }
-    $(".best-line").textContent = "🏆 أعلى نتيجة: " + d.highScore + "  ·  المراحل المكتملة: " + LESSONS.filter(function (l) { return P.lesson(l.id).completed; }).length + " من " + LESSONS.length;
+    $(".best-line").textContent = "🏆 أعلى نتيجة: " + d.highScore + "  ·  المراحل المكتملة: " + LESSONS.filter(function (l) { return P.lesson(l.id).completed; }).length + " من " + (LESSONS.length - 1);
     var list = $("#lesson-list"); list.innerHTML = "";
+    list.appendChild(renderReport());
     UNITS.forEach(function (u) {
       var w = document.createElement("section"); w.className = "world";
       var h = document.createElement("h3"); h.textContent = u.title; w.appendChild(h);
@@ -2415,6 +2473,7 @@ window.QUESTION_BANKS = {
 
   /* ---------- بدء المرحلة ---------- */
   function startLesson(i) {
+    if (LESSONS[i].id === "REVIEW" && !setReviewBank()) { show("lessons"); return; }
     var d = P.get();
     if (!d.character) { show("char"); return; }
     state.currentLesson = i;
@@ -2465,6 +2524,7 @@ window.QUESTION_BANKS = {
         $$(".q-opt", box).forEach(function (x) { x.disabled = true; });
         box.classList.add("locked");
         var ok = answerFn(c.value);
+        P.recordAnswer(q, ok);
         if (ok) { b.classList.add("picked-ok"); fb.textContent = "✔ إجابة صحيحة! +" + CFG.points.correctAnswer + " نقطة"; fb.className = "q-feedback ok"; }
         else { b.classList.add("picked-bad"); fb.textContent = "حاول مرة أخرى عندما يظهر السؤال لاحقًا  (−1 ❤️)"; fb.className = "q-feedback bad"; }
         cont.hidden = false; cont.textContent = window.Game.lives <= 0 ? "عرض النتيجة" : "متابعة اللعب ◀";
@@ -2502,7 +2562,7 @@ window.QUESTION_BANKS = {
     if (won) {
       var next = state.currentLesson + 1;
       while (next < LESSONS.length && !bankFor(LESSONS[next]).length) next++;
-      if (next < LESSONS.length) first = act("المرحلة التالية ◀", "btn-gold btn-lg", function () { startLesson(next); });
+      if (next < LESSONS.length && LESSONS[next].id !== "REVIEW") first = act("المرحلة التالية ◀", "btn-gold btn-lg", function () { startLesson(next); });
       var r = act("إعادة المرحلة", first ? "btn-green" : "btn-gold btn-lg", function () { startLesson(state.currentLesson); });
       first = first || r;
     } else first = act("إعادة المحاولة (3 أرواح)", "btn-gold btn-lg", function () { startLesson(state.currentLesson); });

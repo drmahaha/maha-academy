@@ -65,7 +65,7 @@
   Game.start = function (lessonIndex, charImg) {
     var lesson = window.LESSONS[lessonIndex];
     Game.lessonIndex = lessonIndex; Game.lesson = lesson; Game.charImg = charImg;
-    Game.L = window.LevelGen.generate(lessonIndex, window.LESSONS.length, CFG.levelSeed || 0);
+    Game.L = window.LevelGen.generate(Math.min(lessonIndex, window.LESSONS.length - 2), window.LESSONS.length - 1, CFG.levelSeed || 0);
     Game.tiles = window.Render.tilesFor(lesson.theme);
     var bank = (window.QUESTION_BANKS && window.QUESTION_BANKS[lesson.id]) || [];
     Game.session = new window.QuestionSession(bank, { lessonId: lesson.id, gapMin: CFG.retryGapMin, gapMax: CFG.retryGapMax });
