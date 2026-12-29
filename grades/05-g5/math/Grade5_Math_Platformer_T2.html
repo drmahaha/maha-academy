@@ -2057,10 +2057,9 @@ window.QUESTION_BANKS = {
     // الذراع القريبة تتأرجح من الكتف بعكس الساق القريبة (مثل المشي الطبيعي). الذراع البعيدة مخفية خلف الجسم في المنظر الجانبي
     function armPiece(front) {
       if (!arms || !rig.shoulder) return;
-      var a = walking ? -sw * 0.24 : (air ? 2.9 : 0);   // في القفز: اليد مرفوعة لفوق مثل ماريو
+      var a = walking ? -sw * 0.24 : (air ? 1.9 : 0);   // في القفز: اليد ممدودة للأمام ولفوق بطولها الطبيعي
       var sx = rig.shoulder[0], sy = rig.shoulder[1];
-      g.save(); g.translate(sx, air ? sy - (rig.h < 80 ? 135 : rig.feet ? 70 : 34) : sy); g.rotate(a);
-      if (air) g.scale(1, rig.h < 80 ? 1.35 : rig.feet ? 1.25 : 1.12);
+      g.save(); g.translate(sx, sy); g.rotate(a);
       g.drawImage(front ? arms.near : arms.far, -sx, -sy);
       g.restore();
     }
