@@ -2722,7 +2722,7 @@ window.QUESTION_BANKS = {
       g.drawImage(front ? arms.near : arms.far, -sx, -sy);
       g.restore();
     }
-    // وضعية القفز: قبضة مرفوعة فوق الرأس، والذراع الأخرى للخلف، وركبة مرفوعة
+    // وضعية القفز: قبضة مرفوعة فوق الرأس، والذراع الأخرى للخلف
     function limb(src, a, j, a1, a2) {
       var key = "_seg" + j[1];
       if (!src[key]) src[key] = [[0, j[1] + 9], [j[1] - 9, H]].map(function (r) {
@@ -2733,17 +2733,13 @@ window.QUESTION_BANKS = {
       [[src[key][0], a[0], a[1], a1, a], [src[key][1], jx, jy, a2, j]].forEach(function (p) {
         g.save(); g.translate(p[1], p[2]); g.rotate(p[3]); g.drawImage(p[0], -p[4][0], -p[4][1]); g.restore(); });
     }
-    var JP = { 98: { el: [137,285], kn: [118,515], off: [-48,-30] }, 92: { el: [108,300], kn: [105,530], off: [-30,-50] },
+    var JP = { 98: { el: [137,285], off: [-48,-30] }, 92: { el: [108,300], off: [-30,-50] },
                86: { el: [96,335], off: [-55,-60] }, 68: { el: [132,362], off: [-105,-112] } }[rig.h];
     function jumpPose() {
-      var top = legs.top, hip = [rig.pivot, cut], body = img.bodyNoArm || img;
+      var body = img.bodyNoArm || img;
       g.save(); g.translate(JP.off[0], JP.off[1]); limb(arms.far, rig.shoulder, JP.el, 2.5, 3.05); g.restore();  // اليد البعيدة مرفوعة
-      if (rig.feet) {
-        g.drawImage(legs.far, 0, top, W, H - top, 30, top - 12, W, H - top);
-        g.drawImage(legs.near, 0, top, W, H - top, -38, top - 48, W, H - top);
-      } else limb(legs.far, hip, JP.kn, -0.35, -0.85);
+      legPiece(false); legPiece(true);   // الساقان كما كانتا
       g.drawImage(body, 0, 0, W, cut + 2, 0, 0, W, cut + 2);
-      if (!rig.feet) limb(legs.near, hip, JP.kn, 1.65, 0.55);
       limb(arms.near, rig.shoulder, JP.el, -0.85, -1.5);   // اليد القريبة للخلف
     }
     if (air && arms && legs && JP) {
